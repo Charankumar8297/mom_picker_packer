@@ -1,52 +1,72 @@
 import { router } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import {
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
+  TouchableWithoutFeedback,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 
 const Operations = () => {
+  const [mobileNumber, setMobileNumber] = useState("");
+  const isValidMobileNumber = mobileNumber.length === 10;
   return (
-    <View style={styles.container}>
-      <View>
-        <View>
-          <Text style={styles.logo}>mompharmacy</Text>
-          <Text style={styles.heading}>Operations Onboarding</Text>
-        </View>
-        <Text style={styles.subheading}>Let's get started</Text>
-        <Text style={styles.subtitle}>Log In or Sign Up</Text>
-        <Text style={styles.instruction}>
-          Enter your valid 10 digit mobile number
-        </Text>
-        <TextInput
-          style={styles.input}
-          placeholder="+91 X X X X X X X X X X"
-          keyboardType="number-pad"
-        />
-      </View>
+    <KeyboardAvoidingView 
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.container}
+    >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={{flex:1, justifyContent: "flex-start"}}>
+          <View style={{alignItems: "center"}}>
+            <View style={{marginTop:50, alignItems: "center"}}>
+              <Text style={styles.logo}>mompharmacy</Text>
+              <Text style={styles.heading}>Operations Onboarding</Text>
+            </View>
+            <Text style={styles.subheading}>Let's get started</Text>
+            <Text style={styles.subtitle}>Log In or Sign Up</Text>
+            <Text style={styles.instruction}>
+              Enter your valid 10 digit mobile number
+            </Text>
+            <TextInput
+              style={{...styles.input}} 
+              placeholder=  "+91 X X X X X X X X X X"
+              placeholderTextColor="#999"
+              keyboardType="number-pad"
+              value={mobileNumber}
+              onChangeText={setMobileNumber}
+              maxLength={10}
+            />
+          </View>
 
-      <View style={{ alignItems: "center" }}>
-        <Text style={{ textAlign: "center" }}>
-          By clicking, I accept the{" "}
-          <Text style={styles.link}>terms of services</Text> and{" "}
-          <Text style={styles.link}>privacy policy</Text>.
-        </Text>
+          <View style={{alignItems: "center", justifyContent: "flex-end", marginTop: "auto"}}>
+            <Text style={{ textAlign: "center", }}>
+              By clicking, I accept the{" "}
+              <Text style={styles.link}>terms of services</Text> and{" "}
+              <Text style={styles.link}>privacy policy</Text>.
+            </Text>
+            <TouchableOpacity 
+              onPress={() => isValidMobileNumber && router.push("/onbording/Otp")} 
+              style={{ marginBottom: 10 }}
+              disabled={!isValidMobileNumber}
+            >
+              <Text style={{...styles.button, opacity: isValidMobileNumber ? 1 : 0.5}}>Get OTP</Text>
+            </TouchableOpacity>
+          </View>
 
-        <TouchableOpacity onPress={() => router.push("/onbording/Otp")}>
-          <Text style={styles.button}>Get OTP</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+        </View>  
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "space-between",
     alignItems: "center",
     padding: 10,
   },

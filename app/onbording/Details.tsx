@@ -6,6 +6,10 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  TouchableWithoutFeedback,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 
 const Details = () => {
@@ -14,136 +18,146 @@ const Details = () => {
   const [open, setOpen] = useState(false);
   const allGenders = ["Male", "Female", "Other"];
   const remainingGenders = allGenders.filter((g) => g !== selectedGender);
+  const isNameFilled = value.trim().length >= 3;
 
   return (
-    <View
-      style={{
-        flex: 1,
-        flexDirection: "column",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: 10,
-        marginTop:20
-      }}
-    >
-      <View>
+  <KeyboardAvoidingView 
+    behavior={Platform.OS === "ios" ? "padding" : "height"}
+    style={{flex:1}}
+  >  
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <View
+        style={{
+          flex: 1,
+          flexDirection: "column",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: 10,
+          marginTop:20
+        }}
+      >
         <View>
-          <Text style={{ color: "#00A79B", fontSize: 38, fontWeight: 500 }}>
-            mompharmacy
-          </Text>
-          <Text style={{ fontWeight: 500, fontSize: 24 }}>
-            Operations Onboarding
-          </Text>
-        </View>
-        <Text
-          style={{
-            textAlign: "center",
-            fontSize: 20,
-            fontWeight: 400,
-            marginTop: 35,
-          }}
-        >
-          Add your details
-        </Text>
-
-        <View style={{}}>
+          <View style={{ alignItems: "center" }}>
+            <Text style={{ color: "#00A79B", fontSize: 38, fontWeight: 500, marginTop:50,}}>
+              mompharmacy
+            </Text>
+            <Text style={{ fontWeight: 500, fontSize: 24 }}>
+              Operations Onboarding
+            </Text>
+          </View>
           <Text
             style={{
-              position: "absolute",
-              top: 12,
-              left: 12,
-              // backgroundColor: "#FFFFFF",
-              paddingHorizontal: 5,
-              fontWeight: "400",
-              zIndex: 2,
+              textAlign: "center",
+              fontSize: 20,
+              fontWeight: 400,
+              marginTop: 35,
             }}
           >
-            Enter your name
+            Add your details
           </Text>
 
-          <TextInput
-            value={value}
-            onChangeText={setValue}
-            style={{
-              borderWidth: 2,
-              borderRadius: 8,
-              position: "relative",
-              width: 300,
-              backgroundColor: "#00A79B1A",
-              marginTop: 20,
-              borderColor: "#00A79B",
-              padding: 8,
-              fontSize: 14,
-            }}
-          />
-        </View>
-
-        <View style={{ flex: 1, flexDirection: "row" }}>
-          <Text style={{ marginTop: 30, fontWeight: 400, textAlign: "center" }}>
-            <View
+          <View style={{}}>
+            <Text
               style={{
-                flex: 1,
-                flexDirection: "row",
-                justifyContent: "space-between",
-                gap: 100,
+                position: "absolute",
+                top: 12,
+                left: 12,
+                borderRadius: 50,
+                backgroundColor: "#F2F2F2",
+                paddingHorizontal: 5,
+                fontWeight: "400",
+                zIndex: 2,
               }}
             >
-              <Text> select your Gender</Text>
+              Enter your name
+            </Text>
 
-              <View>
-                <TouchableOpacity
-                  onPress={() => setOpen(!open)}
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    //   alignItems:"center",
-                    borderWidth: 1,
-                    gap: 10,
-                    borderColor: "#00A79B",
-                    borderRadius: 8,
-                    padding: 4,
-                  }}
-                >
-                  <Text style={{ fontSize: 14, color: "#00A79B" }}>
-                    {selectedGender}
-                  </Text>
-                  <Text style={{ color: "#00A79B" }}>✓</Text>
-                </TouchableOpacity>
+            <TextInput
+              value={value}
+              onChangeText={setValue}
+              style={{
+                borderWidth: 2,
+                borderRadius: 8,
+                position: "relative",
+                width: 300,
+                backgroundColor: "#00A79B1A",
+                marginTop: 20,
+                borderColor: "#00A79B",
+                padding: 8,
+                fontSize: 14,
+              }}
+            />
+          </View>
 
-                {open &&
-                  remainingGenders.map((gender) => (
-                    <TouchableOpacity
-                      key={gender}
-                      onPress={() => {
-                        setSelectedGender(gender);
-                        setOpen(false);
-                      }}
-                      style={{
-                        padding: 4,
-                        borderWidth: 1,
-                        borderColor: "#00A79B",
-                        borderRadius: 8,
-                        marginTop: 5,
-                      }}
-                    >
-                      <Text style={{ fontSize: 14, color: "#00A79B" }}>
-                        {gender}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
+          <View style={{ flex: 1, flexDirection: "row" }}>
+            <Text style={{ marginTop: 30, fontWeight: 400, textAlign: "center" }}>
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  gap: 100,
+                }}
+              >
+                <Text> select your Gender</Text>
+
+                <View>
+                  <TouchableOpacity
+                    onPress={() => setOpen(!open)}
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      //   alignItems:"center",
+                      borderWidth: 1,
+                      gap: 10,
+                      borderColor: "#00A79B",
+                      borderRadius: 8,
+                      padding: 4,
+                    }}
+                  >
+                    <Text style={{ fontSize: 14, color: "#00A79B" }}>
+                      {selectedGender}
+                    </Text>
+                    <Text style={{ color: "#00A79B" }}>✓</Text>
+                  </TouchableOpacity>
+
+                  {open &&
+                    remainingGenders.map((gender) => (
+                      <TouchableOpacity
+                        key={gender}
+                        onPress={() => {
+                          setSelectedGender(gender);
+                          setOpen(false);
+                        }}
+                        style={{
+                          padding: 4,
+                          borderWidth: 1,
+                          borderColor: "#00A79B",
+                          borderRadius: 8,
+                          marginTop: 5,
+                        }}
+                      >
+                        <Text style={{ fontSize: 14, color: "#00A79B" }}>
+                          {gender}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                </View>
               </View>
-            </View>
-          </Text>
+            </Text>
+          </View>
+        </View>
+
+        <View>
+          <TouchableOpacity onPress={()=> isNameFilled && router.push("/login/selectLocation")}
+            disabled={!isNameFilled}>
+            <Text style={{...styles.container, opacity : isNameFilled ? 1 : 0.5}}>Submit</Text>
+          </TouchableOpacity>
         </View>
       </View>
-
-      <View>
-        <TouchableOpacity onPress={()=>router.push("/login/selectLocation")}>
-          <Text style={styles.container}>Submit</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+    </TouchableWithoutFeedback>
+  </KeyboardAvoidingView>
   );
 };
 

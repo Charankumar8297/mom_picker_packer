@@ -6,6 +6,7 @@ import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 export default function SelectWorkplace() {
   const [selected, setSelected] = useState(null);
   const router = useRouter();
+  const isWorkplaceSelected = selected !== null;
 
   const workplaces = [
     { id: 1, name: "Workplace A", distance: "800 m", pay: "₹20k/month + ₹200 joining bonus", tags: ["Highest pay", "Closest to you"] },
@@ -79,13 +80,16 @@ export default function SelectWorkplace() {
         ))}
       </ScrollView>
       <TouchableOpacity
+        disabled={!isWorkplaceSelected}
+        onPress={() => router.push("/onbording/VerifyAadhar")}
         style={{
-          backgroundColor: "#00A79D",
+          backgroundColor: isWorkplaceSelected ? "#00A79D" : "#ccc",
           margin: 20,
           borderRadius: 30,
           paddingVertical: 18,
           alignItems: "center",
-        }} onPress={()=>router.push("/onbording/VerifyAadhar")}
+          opacity: isWorkplaceSelected ? 1 : 0.5,
+        }}
       >
         <Text style={{ color: "white", fontWeight: "bold", fontSize: 16 }}>
           Confirm and proceed
