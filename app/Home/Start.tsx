@@ -1,4 +1,4 @@
-import { BarCodeScanner } from "expo-barcode-scanner";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
@@ -10,32 +10,32 @@ import {
   View,
 } from "react-native";
 
-const ConsignmentScanningScreen = () => {
-  const [hasPermission, setHasPermission] = useState(null);
-  const [scanned, setScanned] = useState(false);
+export default function Start() {
+  const [permission, requestPermission] = useCameraPermissions();
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [scannedCode, setScannedCode] = useState("");
 
   useEffect(() => {
-    (async () => {
-      const { status } = await BarCodeScanner.requestPermissionsAsync();
-      setHasPermission(status === "granted");
-    })();
-  }, []);
+    if (!permission?.granted) {
+      requestPermission();
+    }
+  }, [permission]);
 
-  const handleBarCodeScanned = ({ type, data }) => {
-    setScanned(true);
-    setScannedCode(data);
+  const handleBarCodeScanned = ({ data }: any) => {
     setIsScannerOpen(false);
+    setScannedCode(data);
     alert(`Scanned Code: ${data}`);
   };
 
   if (isScannerOpen) {
     return (
       <View style={styles.scannerContainer}>
-        <BarCodeScanner
-          onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
+        <CameraView
           style={StyleSheet.absoluteFillObject}
+          onBarcodeScanned={handleBarCodeScanned}
+          barcodeScannerSettings={{
+            barcodeTypes: ["qr", "code128", "code39", "ean13", "ean8"],
+          }}
         />
         <TouchableOpacity
           style={styles.closeButton}
@@ -53,20 +53,20 @@ const ConsignmentScanningScreen = () => {
         <Text style={styles.title}>Consignment Scanning</Text>
         <Text style={styles.subtitle}>Consignment ID: 1096547839</Text>
       </View>
+
       <TouchableOpacity
         style={styles.scanBox}
-        onPress={() => {
-          setScanned(false);
-          setIsScannerOpen(true);
-        }}
+        onPress={() => setIsScannerOpen(true)}
       >
-        <Image source={require("@/assets/images/box.png")}
+        <Image
+          source={require("@/assets/images/box.png")}
           style={styles.scanImage}
         />
         <Text style={styles.scanText}>
-          {scannedCode ? `Scanned: ${scannedCode}` : "Scanning box ID"}
+          {scannedCode ? `Scanned: ${scannedCode}` : "Tap to Scan Box ID"}
         </Text>
       </TouchableOpacity>
+
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
           <Text style={styles.statNumber}>50</Text>
@@ -77,14 +77,16 @@ const ConsignmentScanningScreen = () => {
           <Text style={styles.statLabel}>Unloaded</Text>
         </View>
       </View>
-      <TouchableOpacity style={styles.endButton} onPress={()=>router.push('/BottomNavBar/home')}>
+
+      <TouchableOpacity
+        style={styles.endButton}
+        onPress={() => router.push("/BottomNavBar/home")}
+      >
         <Text style={styles.endButtonText}>End Unloading</Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
-};
-
-export default ConsignmentScanningScreen;
+}
 
 const styles = StyleSheet.create({
   container: {

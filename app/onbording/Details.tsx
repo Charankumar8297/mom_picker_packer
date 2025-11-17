@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   StyleSheet,
@@ -51,7 +52,7 @@ const Details = () => {
               position: "absolute",
               top: 12,
               left: 12,
-              backgroundColor: "#FFFFFF",
+              // backgroundColor: "#FFFFFF",
               paddingHorizontal: 5,
               fontWeight: "400",
               zIndex: 2,
@@ -87,7 +88,7 @@ const Details = () => {
                 gap: 100,
               }}
             >
-              <Text> select yoyr Gender</Text>
+              <Text> select your Gender</Text>
 
               <View>
                 <TouchableOpacity
@@ -138,7 +139,7 @@ const Details = () => {
       </View>
 
       <View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>router.push("/login/selectLocation")}>
           <Text style={styles.container}>Submit</Text>
         </TouchableOpacity>
       </View>

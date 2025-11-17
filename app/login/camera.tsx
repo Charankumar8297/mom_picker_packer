@@ -1,4 +1,5 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
+import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -46,6 +47,17 @@ export default function CaptureSelfieScreen() {
             <Text style={styles.tapText}>Tap to open camera</Text>
           </TouchableOpacity>
         )}
+        <TouchableOpacity onPress={()=>router.push('/login/Salary')}  style={{
+          backgroundColor: "#00A79D",
+          margin: 20,
+          borderRadius: 30,
+          paddingVertical: 18,
+          alignItems: "center",
+        }} >
+         <Text style={{ color: "white", fontWeight: "bold", fontSize: 16 }}>
+          Confirm and proceed
+        </Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );

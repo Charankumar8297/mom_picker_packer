@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -61,7 +62,7 @@ const PanNumber = () => {
         />
       </View>
       <View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>router.push("/login/camera")}>
           <Text
             style={{
               color: "white",

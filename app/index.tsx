@@ -51,7 +51,7 @@ export default function Index() {
       <Text style={styles.title}>Welcome</Text>
       <TouchableOpacity
         style={styles.button}
-        onPress={() => router.push("/BottomNavBar/home")}
+        onPress={() => router.push("/onbording/Permissions")}
       >
         <Text style={styles.buttonText}>Go to Dashboard</Text>
       </TouchableOpacity>

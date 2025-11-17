@@ -1,7 +1,7 @@
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 export default function SelectWorkplace() {
   const [selected, setSelected] = useState(null);
@@ -85,7 +85,7 @@ export default function SelectWorkplace() {
           borderRadius: 30,
           paddingVertical: 18,
           alignItems: "center",
-        }}
+        }} onPress={()=>router.push("/onbording/VerifyAadhar")}
       >
         <Text style={{ color: "white", fontWeight: "bold", fontSize: 16 }}>
           Confirm and proceed

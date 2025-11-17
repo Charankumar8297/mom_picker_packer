@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -68,7 +69,7 @@ const Otp = () => {
         </Text>
       </View>
       <View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>router.push("/onbording/Details")}>
           <Text
             style={{
               color: "white",

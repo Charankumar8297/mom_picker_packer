@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -84,7 +85,7 @@ const AadharOtp = () => {
         </Text>
       </View>
       <View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>router.push("/onbording/PanNumber")}>
           <Text
             style={{
               color: "white",

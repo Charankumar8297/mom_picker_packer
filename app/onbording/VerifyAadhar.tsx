@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -62,7 +63,7 @@ const VerifyAadhar = () => {
         />
       </View>
       <View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>router.push("/onbording/AadharOtp")}>
           <Text
             style={{
               color: "white",
